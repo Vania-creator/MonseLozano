@@ -1,0 +1,1262 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#C5D0B9">
+
+    <title>Monse Lozano♡</title>
+
+    <style>
+        :root {
+            --beige: #D8C8B5;
+            --green: #C5D0B9;
+            --cream: #FAF7F2;
+            --dark: #485544;
+            --brown: #796B5D;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--dark);
+            background:
+                radial-gradient(
+                    ellipse at top left,
+                    #D8C8B580,
+                    transparent 55%
+                ),
+                var(--cream);
+        }
+
+        header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            animation: appear 1.5s ease;
+        }
+
+        .ornament {
+            font-size: 65px;
+            color: #829575;
+            animation: floating 3s infinite ease-in-out;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            letter-spacing: 3px;
+            line-height: 1.8;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(55px, 10vw, 110px);
+            font-weight: normal;
+            line-height: 1.05;
+            margin: 25px 0;
+        }
+
+        h1 em {
+            display: block;
+            color: #75846C;
+        }
+
+        .intro {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 24px;
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        .description {
+            max-width: 420px;
+            line-height: 1.9;
+            color: var(--brown);
+            font-size: 15px;
+        }
+
+        button, a {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .primary {
+            display: inline-block;
+            padding: 17px 30px;
+            border-radius: 50px;
+            background: var(--dark);
+            color: white;
+            text-decoration: none;
+            border: none;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .primary:hover {
+            background: #65755E;
+            transform: translateY(-3px);
+        }
+
+        .calendar {
+            max-width: 1050px;
+            margin: auto;
+            padding: 65px 22px;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: clamp(30px, 5vw, 45px);
+        }
+
+        .subtitle {
+            color: var(--brown);
+            line-height: 1.7;
+        }
+
+        .progress {
+            max-width: 420px;
+            margin: 35px auto;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: #E7DFD4;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: #829575;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 15px;
+        }
+
+        .door {
+            aspect-ratio: 3 / 4;
+            background: var(--green);
+            color: var(--dark);
+            border: 1px solid #FFFFFFAA;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+            box-shadow: 0 4px 16px #48554412;
+        }
+
+        .door:nth-child(even) {
+            background: var(--beige);
+        }
+
+        .door:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px #48554422;
+        }
+
+        .door.locked {
+            opacity: 0.65;
+        }
+
+        .door.available {
+            border: 2px solid #829575;
+        }
+
+        .door.special {
+            background: var(--dark);
+            color: white;
+        }
+
+        .door-icon {
+            font-size: 22px;
+        }
+
+        .number {
+            font-family: Georgia, serif;
+            font-size: clamp(27px, 4vw, 45px);
+        }
+
+        .month {
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .countdown {
+            max-width: 420px;
+            margin: 45px auto;
+            padding: 25px;
+            border: 1px solid var(--beige);
+            border-radius: 20px;
+        }
+
+        .clock {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            font-variant-numeric: tabular-nums;
+            margin: 20px 0 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 45px 20px;
+            border-top: 1px solid var(--beige);
+            color: var(--brown);
+        }
+
+        footer p {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 20px;
+        }
+
+        dialog {
+            position: fixed;
+            width: min(460px, calc(100% - 32px));
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 45px 28px;
+            background: var(--cream);
+            color: var(--dark);
+            border: 1px solid var(--beige);
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 80px #00000033;
+        }
+
+        dialog[open] {
+            animation: appear 0.4s ease;
+        }
+
+        dialog::backdrop {
+            background: #303B2D88;
+            backdrop-filter: blur(7px);
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 28px;
+        }
+
+        .surprise-emoji {
+            font-size: 50px;
+        }
+
+        .surprise-message {
+            font-size: 16px;
+            color: var(--brown);
+            line-height: 1.9;
+        }
+
+        .secondary {
+            display: block;
+            margin: 15px auto;
+            padding: 13px 25px;
+            background: transparent;
+            border: 1px solid var(--beige);
+            border-radius: 30px;
+            color: var(--dark);
+        }
+
+        #notice {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 15px;
+            width: max-content;
+            max-width: 90%;
+            text-align: center;
+            line-height: 1.6;
+            z-index: 20;
+        }
+
+        #snow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        #snow span {
+            position: absolute;
+            top: -30px;
+            color: #829575;
+            opacity: 0.35;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform:
+                    translate(40px, 110vh)
+                    rotate(360deg);
+            }
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .calendar-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 10px;
+            }
+
+            .door {
+                border-radius: 12px;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .intro {
+                font-size: 21px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .calendar-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+
+            #snow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- EFECTO DE NIEVE -->
+
+    <div id="snow" aria-hidden="true"></div>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+        <span>DECEMBER / 2026</span>
+        <span>♡</span>
+    </header>
+
+    <main>
+
+        <!-- PANTALLA DE BIENVENIDA -->
+
+        <section class="hero">
+
+            <div class="ornament">✧</div>
+
+            <p class="eyebrow">
+                24 DÍAS · 24 PEQUEÑAS SORPRESAS
+            </p>
+
+            <h1>
+                DICIEMBRE
+                <em>MONSE LOZANO</em>
+            </h1>
+
+            <p class="intro">
+                Este diciembre tiene algo especial,
+                <br>
+                y tú eres la razón...
+            </p>
+
+            <p class="description">
+                Hice este pequeño espacio para ti.
+                Cada día encontrarás una nueva sorpresa,
+                hasta llegar a la más especial de todas.
+            </p>
+
+            <a href="#calendar" class="primary">
+                Descubre tu sorpresa ♡
+            </a>
+
+        </section>
+
+        <!-- CALENDARIO -->
+
+        <section class="calendar" id="calendar">
+
+            <p class="eyebrow">
+                UN DICIEMBRE PARA TI
+            </p>
+
+            <h2>Tu calendario de adviento</h2>
+
+            <p class="subtitle">
+                Las cosas bonitas también merecen la espera.
+            </p>
+
+            <div class="progress">
+
+                <div class="progress-label">
+                    <span>Sorpresas descubiertas</span>
+                    <span id="progressText">0 / 24</span>
+                </div>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        id="progressFill">
+                    </div>
+                </div>
+
+            </div>
+
+            <div
+                class="calendar-grid"
+                id="calendarGrid">
+            </div>
+
+            <!-- CUENTA REGRESIVA -->
+
+            <div class="countdown" id="countdown">
+
+                <p>La próxima sorpresa llega en...</p>
+
+                <div class="clock" id="clock">
+                    00 : 00 : 00
+                </div>
+
+                <small>
+                    Horas · Minutos · Segundos
+                </small>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <span>♡</span>
+
+        <p>Hecho especialmente para ti Monse.</p>
+
+        <small>
+            Con cariño Vania Lima· Diciembre 2026
+        </small>
+
+    </footer>
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="notice" role="status" hidden></div>
+
+    <!-- VENTANA DE SORPRESAS -->
+
+    <dialog id="surpriseModal">
+
+        <button
+            class="close"
+            id="closeModal"
+            aria-label="Cerrar">
+            ×
+        </button>
+
+        <div
+            class="surprise-emoji"
+            id="surpriseEmoji">
+        </div>
+
+        <p
+            class="eyebrow"
+            id="surpriseDate">
+        </p>
+
+        <h2 id="surpriseTitle"></h2>
+
+        <p
+            class="surprise-message"
+            id="surpriseMessage">
+        </p>
+
+        <div id="surpriseActions"></div>
+
+    </dialog>
+
+    <script>
+
+        // CONFIGURACIÓN DEL CALENDARIO
+
+        const YEAR = 2026;
+
+        // true = permite abrir todos los días.
+        // false = desbloqueo según la fecha real.
+
+        const TEST_MODE = false;
+
+        const STORAGE_KEY = "december-for-monse-2026";
+
+
+        // LAS 24 SORPRESAS
+
+        const surprises = [
+
+            {
+                day: 1,
+                emoji: "🤍",
+                title: "El comienzo de algo bonito",
+                message: "Quería que este diciembre fuera un poquito diferente para ti. Así que decidí hacerte algo que te recuerde cada día lo especial que eres."
+            },
+
+            {
+                day: 2,
+                emoji: "✨",
+                title: "Una pequeña confesión",
+                message: "No sé en qué momento empezaste a aparecer tanto en mis pensamientos, pero no me quejo."
+            },
+
+            {
+                day: 3,
+                emoji: "🌷",
+                title: "Tu sonrisa",
+                message: "Espero que hoy tengas muchos motivos para sonreír. Y si puedo ser uno de ellos, mucho mejor."
+            },
+
+            {
+                day: 4,
+                emoji: "💌",
+                title: "Algo que me gusta de ti",
+                message: "Me gusta esa manera tan tuya de hacer interesante una conversación."
+            },
+
+            {
+                day: 5,
+                emoji: "🌙",
+                title: "Un pensamiento",
+                message: "Hay personas que llegan sin avisar y terminan haciendo más bonitos los días."
+            },
+
+            {
+                day: 6,
+                emoji: "🫂",
+                title: "Un abrazo pendiente",
+                message: "Este vale por un abrazo de esos que duran un poquito más de lo normal."
+            },
+
+            {
+                day: 7,
+                emoji: "🎄",
+                title: "Una semana",
+                message: "Ya llevamos siete días de diciembre y todavía tengo muchas razones para hacerte sonreír."
+            },
+
+            {
+                day: 8,
+                emoji: "💭",
+                title: "Una pregunta",
+                message: "¿Sabías que alguien puede sonreír simplemente porque recibió un mensaje tuyo?"
+            },
+
+            {
+                day: 9,
+                emoji: "⭐",
+                title: "Mi deseo de hoy",
+                message: "Que tengas un día tan bonito como la sensación que me da hablar contigo."
+            },
+
+            {
+                day: 10,
+                emoji: "🤭",
+                title: "Entre tú y yo",
+                message: "Tengo curiosidad por descubrir todas esas pequeñas cosas que te hacen ser tú."
+            },
+
+            {
+                day: 11,
+                emoji: "☕",
+                title: "Un cafecito",
+                message: "Un café, una conversación contigo y ninguna prisa. Suena bastante bien, ¿no?"
+            },
+
+            {
+                day: 12,
+                emoji: "🎁",
+                title: "A mitad del camino",
+                message: "Estamos a la mitad de este calendario, pero todavía queda mi sorpresa favorita."
+            },
+
+            {
+                day: 13,
+                emoji: "🍀",
+                title: "Una coincidencia bonita",
+                message: "De tantas personas que existen, qué bonito haber coincidido contigo."
+            },
+
+            {
+                day: 14,
+                emoji: "🌼",
+                title: "Algo sencillo",
+                message: "No necesito una ocasión especial para querer tener un detalle contigo."
+            },
+
+            {
+                day: 15,
+                emoji: "🙈",
+                title: "Una confesión más",
+                message: "Creo que me estás gustando un poquito más de lo que tenía planeado."
+            },
+
+            {
+                day: 16,
+                emoji: "🌅",
+                title: "Un plan pendiente",
+                message: "Me gustaría compartir contigo una tarde de esas que terminan convirtiéndose en buenos recuerdos."
+            },
+
+            {
+                day: 17,
+                emoji: "🤍",
+                title: "Para recordarte",
+                message: "Nunca olvides lo mucho que mereces que te quieran bonito."
+            },
+
+            {
+                day: 18,
+                emoji: "🥰",
+                title: "Mi parte favorita",
+                message: "De este calendario, mi parte favorita es imaginar tu reacción cada vez que abres una sorpresa."
+            },
+
+            {
+                day: 19,
+                emoji: "🔍",
+                title: "Una pequeña pista",
+                message: "La sorpresa del 24 tiene algo que ver contigo, conmigo y un plan pendiente."
+            },
+
+            {
+                day: 20,
+                emoji: "❄️",
+                title: "Un deseo navideño",
+                message: "Deseo que diciembre te regale tranquilidad, alegría y momentos que quieras recordar."
+            },
+
+            {
+                day: 21,
+                emoji: "🎀",
+                title: "Tres días más",
+                message: "Ya casi llegamos al final. Espero haber conseguido robarte unas cuantas sonrisas."
+            },
+
+            {
+                day: 22,
+                emoji: "🫶",
+                title: "Algo que quiero",
+                message: "Quiero seguir conociéndote, sin prisas, disfrutando cada pequeño momento."
+            },
+
+            {
+                day: 23,
+                emoji: "💫",
+                title: "Mañana...",
+                message: "Después de 23 pequeños detalles, mañana quiero preguntarte algo especial."
+            },
+
+            {
+                day: 24,
+                emoji: "💝",
+                title: "¿Tenemos una cita?",
+                message: "Podría terminar este calendario deseándote una feliz Navidad, pero prefiero que sea el comienzo de algo bonito. Monse, ¿me dejarías invitarte a una cita?"
+            }
+
+        ];
+
+
+        // RECUPERAR PROGRESO GUARDADO
+
+        let openedDays = [];
+
+        try {
+
+            const saved = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            if (Array.isArray(saved)) {
+
+                openedDays = [...new Set(
+                    saved.filter(day =>
+                        Number.isInteger(day) &&
+                        day >= 1 &&
+                        day <= 24
+                    )
+                )];
+
+            }
+
+        } catch (error) {
+
+            openedDays = [];
+
+        }
+
+
+        // ELEMENTOS DEL HTML
+
+        const grid =
+            document.getElementById("calendarGrid");
+
+        const modal =
+            document.getElementById("surpriseModal");
+
+        const notice =
+            document.getElementById("notice");
+
+        let noticeTimer;
+
+
+        // COMPROBAR FECHA DE DESBLOQUEO
+
+        function isUnlocked(day) {
+
+            if (TEST_MODE) {
+                return true;
+            }
+
+            const now = new Date();
+
+            const unlockDate =
+                new Date(YEAR, 11, day, 0, 0, 0);
+
+            return now >= unlockDate;
+
+        }
+
+
+        // CREAR CALENDARIO
+
+        function renderCalendar() {
+
+            grid.innerHTML = "";
+
+            surprises.forEach(surprise => {
+
+                const unlocked =
+                    isUnlocked(surprise.day);
+
+                const opened =
+                    openedDays.includes(surprise.day);
+
+                const button =
+                    document.createElement("button");
+
+                button.className = "door";
+
+                button.classList.add(
+                    unlocked ? "available" : "locked"
+                );
+
+                if (surprise.day === 24) {
+
+                    button.classList.add("special");
+
+                }
+
+                let icon = "🔒";
+
+                if (unlocked) {
+                    icon = "🎁";
+                }
+
+                if (unlocked && opened) {
+                    icon = "♡";
+                }
+
+                button.setAttribute(
+                    "aria-label",
+                    `Día ${surprise.day}, ${
+                        unlocked
+                            ? "disponible"
+                            : "bloqueado"
+                    }`
+                );
+
+                button.innerHTML = `
+                    <span class="door-icon">
+                        ${icon}
+                    </span>
+
+                    <span class="number">
+                        ${String(surprise.day).padStart(2, "0")}
+                    </span>
+
+                    <span class="month">
+                        DIC
+                    </span>
+                `;
+
+                button.addEventListener(
+                    "click",
+                    () => openSurprise(surprise)
+                );
+
+                grid.appendChild(button);
+
+            });
+
+            updateProgress();
+
+        }
+
+
+        // ABRIR SORPRESA
+
+        function openSurprise(surprise) {
+
+            if (!isUnlocked(surprise.day)) {
+
+                showNotice(
+                    `Paciencia, Monse. Esta sorpresa se abre el ${surprise.day} de diciembre. ♡`
+                );
+
+                return;
+
+            }
+
+            if (!openedDays.includes(surprise.day)) {
+
+                openedDays.push(surprise.day);
+
+                try {
+
+                    localStorage.setItem(
+                        STORAGE_KEY,
+                        JSON.stringify(openedDays)
+                    );
+
+                } catch (error) {
+
+                    console.log(
+                        "No se pudo guardar el progreso."
+                    );
+
+                }
+
+            }
+
+            document.getElementById(
+                "surpriseEmoji"
+            ).textContent = surprise.emoji;
+
+            document.getElementById(
+                "surpriseDate"
+            ).textContent =
+                `${surprise.day} DE DICIEMBRE`;
+
+            document.getElementById(
+                "surpriseTitle"
+            ).textContent = surprise.title;
+
+            document.getElementById(
+                "surpriseMessage"
+            ).textContent = surprise.message;
+
+            const actions =
+                document.getElementById(
+                    "surpriseActions"
+                );
+
+            actions.innerHTML = "";
+
+            if (surprise.day === 24) {
+
+                const accept =
+                    document.createElement("button");
+
+                accept.className = "primary";
+
+                accept.textContent = "¡Sí, acepto! ♡";
+
+                accept.onclick = function () {
+
+                    actions.innerHTML = `
+                        <p class="surprise-message">
+                            Entonces tenemos un plan pendiente.
+                            Cuéntame por mensaje. ♡
+                        </p>
+                    `;
+
+                    celebrate();
+
+                };
+
+                const think =
+                    document.createElement("button");
+
+                think.className = "secondary";
+
+                think.textContent = "Lo voy a pensar";
+
+                think.onclick = function () {
+
+                    modal.close();
+
+                };
+
+                actions.appendChild(accept);
+                actions.appendChild(think);
+
+            } else {
+
+                const close =
+                    document.createElement("button");
+
+                close.className = "primary";
+
+                close.textContent =
+                    "Guardar este momento ♡";
+
+                close.onclick = function () {
+
+                    modal.close();
+
+                };
+
+                actions.appendChild(close);
+
+            }
+
+            renderCalendar();
+
+            modal.showModal();
+
+        }
+
+
+        // ACTUALIZAR BARRA DE PROGRESO
+
+        function updateProgress() {
+
+            const total = openedDays.length;
+
+            document.getElementById(
+                "progressText"
+            ).textContent = `${total} / 24`;
+
+            document.getElementById(
+                "progressFill"
+            ).style.width =
+                `${(total / 24) * 100}%`;
+
+        }
+
+
+        // MOSTRAR NOTIFICACIÓN
+
+        function showNotice(message) {
+
+            notice.textContent = message;
+
+            notice.hidden = false;
+
+            clearTimeout(noticeTimer);
+
+            noticeTimer = setTimeout(() => {
+
+                notice.hidden = true;
+
+            }, 3500);
+
+        }
+
+
+        // CUENTA REGRESIVA
+
+        function updateCountdown() {
+
+            const next = surprises.find(
+                surprise => !isUnlocked(surprise.day)
+            );
+
+            const countdown =
+                document.getElementById("countdown");
+
+            if (!next) {
+
+                countdown.hidden = true;
+
+                return;
+
+            }
+
+            countdown.hidden = false;
+
+            const target =
+                new Date(YEAR, 11, next.day);
+
+            const difference = Math.max(
+                0,
+                target.getTime() - Date.now()
+            );
+
+            const hours =
+                Math.floor(difference / 3600000);
+
+            const minutes =
+                Math.floor(
+                    (difference / 60000) % 60
+                );
+
+            const seconds =
+                Math.floor(
+                    (difference / 1000) % 60
+                );
+
+            const format = number =>
+                String(number).padStart(2, "0");
+
+            document.getElementById(
+                "clock"
+            ).textContent =
+                `${format(hours)} : ${format(minutes)} : ${format(seconds)}`;
+
+        }
+
+
+        // EFECTO DE NIEVE
+
+        function createSnow() {
+
+            const snow =
+                document.getElementById("snow");
+
+            for (let i = 0; i < 40; i++) {
+
+                const flake =
+                    document.createElement("span");
+
+                flake.textContent = "❄";
+
+                flake.style.left =
+                    Math.random() * 100 + "%";
+
+                flake.style.fontSize =
+                    8 + Math.random() * 14 + "px";
+
+                flake.style.animationDuration =
+                    8 + Math.random() * 12 + "s";
+
+                flake.style.animationDelay =
+                    -Math.random() * 20 + "s";
+
+                snow.appendChild(flake);
+
+            }
+
+        }
+
+
+        // CELEBRACIÓN DEL DÍA 24
+
+        function celebrate() {
+
+            if (
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches
+            ) {
+                return;
+            }
+
+            for (let i = 0; i < 35; i++) {
+
+                const heart =
+                    document.createElement("span");
+
+                heart.textContent = "♡";
+
+                heart.style.position = "fixed";
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.top = "100vh";
+
+                heart.style.fontSize =
+                    15 + Math.random() * 30 + "px";
+
+                heart.style.color = "#829575";
+
+                heart.style.zIndex = "999";
+
+                heart.style.pointerEvents = "none";
+
+                modal.appendChild(heart);
+
+                heart.animate(
+
+                    [
+                        {
+                            transform: "translateY(0)",
+                            opacity: 1
+                        },
+                        {
+                            transform: "translateY(-120vh)",
+                            opacity: 0
+                        }
+                    ],
+
+                    {
+                        duration: 2500 + Math.random() * 2000,
+                        easing: "ease-out"
+                    }
+
+                ).onfinish = () => heart.remove();
+
+            }
+
+        }
+
+
+        // CERRAR VENTANA
+
+        document.getElementById(
+            "closeModal"
+        ).addEventListener("click", () => {
+
+            modal.close();
+
+        });
+
+        modal.addEventListener("click", event => {
+
+            if (event.target === modal) {
+
+                const rect =
+                    modal.getBoundingClientRect();
+
+                if (
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom
+                ) {
+
+                    modal.close();
+
+                }
+
+            }
+
+        });
+
+
+        // INICIAR APLICACIÓN
+
+        renderCalendar();
+
+        createSnow();
+
+        updateCountdown();
+
+        let lastAvailable = surprises.filter(
+            surprise => isUnlocked(surprise.day)
+        ).length;
+
+        setInterval(() => {
+
+            updateCountdown();
+
+            const available = surprises.filter(
+                surprise => isUnlocked(surprise.day)
+            ).length;
+
+            if (available !== lastAvailable) {
+
+                lastAvailable = available;
+
+                renderCalendar();
+
+            }
+
+        }, 1000);
+
+    </script>
+
+</body>
+</html>
